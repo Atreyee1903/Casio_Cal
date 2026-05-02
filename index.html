@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧮 CASIO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+            border-radius: 12px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            width: 100%;
+            max-width: 520px;
+            border: 3px solid #0a0a0a;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #444;
+        }
+
+        .brand {
+            color: #fff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .model {
+            color: #888;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .display-area {
+            background: #0a0a0a;
+            border: 2px inset #333;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 12px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .display {
+            background: #1a3a1a;
+            color: #00ff00;
+            border-radius: 4px;
+            padding: 10px;
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            min-height: 35px;
+            word-break: break-all;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 6px;
+        }
+
+        .sub-display {
+            background: #1a3a1a;
+            color: #00cc00;
+            border-radius: 4px;
+            padding: 6px;
+            text-align: right;
+            font-size: 10px;
+            font-family: 'Courier New', monospace;
+            min-height: 16px;
+            opacity: 0.8;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 6px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            font-size: 9px;
+            color: #666;
+        }
+
+        .mode-indicators {
+            display: flex;
+            gap: 5px;
+            font-weight: bold;
+        }
+
+        .mode-btn {
+            padding: 2px 5px;
+            border-radius: 3px;
+            background: #333;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background: #00ff00;
+            color: #000;
+        }
+
+        .shift-alpha {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .shift-alpha button {
+            flex: 1;
+            height: 22px;
+            font-size: 9px;
+            padding: 2px;
+            border-radius: 4px;
+            border: 1px solid #1a1a1a;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.1s;
+        }
+
+        .shift-btn {
+            background: #ffff00;
+            color: #000;
+        }
+
+        .alpha-btn {
+            background: #ff6666;
+            color: #fff;
+        }
+
+        .shift-btn.active {
+            box-shadow: 0 0 8px #ffff00;
+        }
+
+        .alpha-btn.active {
+            box-shadow: 0 0 8px #ff6666;
+        }
+
+        .row {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .row-6 {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        .row-7 {
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        button {
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 6px 4px;
+            transition: all 0.1s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            top: 0;
+            min-height: 26px;
+        }
+
+        button:active {
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+            top: 1px;
+        }
+
+        .btn-num {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn-num:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-op {
+            background: #000000;
+            color: #ffffff;
+            font-size: 10px;
+        }
+
+        .btn-op:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-func {
+            background: #000000;
+            color: #ffffff;
+            font-size: 8px;
+        }
+
+        .btn-func:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-equals {
+            background: #000000;
+            color: #ffffff;
+            font-weight: bold;
+            grid-column: span 2;
+        }
+
+        .btn-equals:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-clear {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn-clear:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-memory {
+            background: #000000;
+            color: #ffffff;
+            font-size: 8px;
+        }
+
+        .btn-memory:hover {
+            background: #1a1a1a;
+        }
+
+        .sub-text {
+            position: absolute;
+            top: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 7px;
+            color: #ffffff;
+        }
+
+        .wide-2 {
+            grid-column: span 2;
+        }
+
+        .info {
+            text-align: center;
+            color: #666;
+            font-size: 10px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #333;
+        }
+
+        .info-text {
+            margin: 3px 0;
+        }
+
+        .api-indicator {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 3px;
+        }
+
+        .api-indicator.online {
+            background: #00ff00;
+        }
+
+        .api-indicator.offline {
+            background: #ff0000;
+        }
+
+        @media (max-width: 520px) {
+            .calculator {
+                padding: 10px;
+            }
+
+            button {
+                font-size: 8px;
+                padding: 5px 3px;
+                min-height: 24px;
+            }
+
+            .display {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <!-- Header -->
+        <div class="header">
+            <div class="brand">🧮 CASIO</div>
+        </div>
+
+        <!-- Display -->
+        <div class="display-area">
+            <div class="sub-display" id="sub-display"></div>
+            <div class="display" id="display">0</div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="mode-indicators">
+                <span class="mode-btn active" id="mode-deg" onclick="setMode('DEG')">DEG</span>
+                <span class="mode-btn" id="mode-rad" onclick="setMode('RAD')">RAD</span>
+                <span class="mode-btn" id="mode-grad" onclick="setMode('GRAD')">GRAD</span>
+            </div>
+            <div id="memory-indicator" style="color: #00ff00; font-weight: bold; font-size: 10px;"></div>
+            <div>
+                <span class="api-indicator offline" id="api-indicator"></span>
+                <span id="api-text" style="font-size: 9px;">API</span>
+            </div>
+        </div>
+
+        <!-- Shift & Alpha Control -->
+        <div class="shift-alpha">
+            <button class="shift-btn" id="shift-btn" onclick="toggleShift()">SHIFT</button>
+            <button class="alpha-btn" id="alpha-btn" onclick="toggleAlpha()">ALPHA</button>
+        </div>
+
+        <!-- ROW 1: Memory Functions (6 items) -->
+        <div class="row row-6">
+            <button class="btn-memory" onclick="memoryClear()">MC</button>
+            <button class="btn-memory" onclick="memoryRecall()">MR</button>
+            <button class="btn-memory" onclick="memoryAdd()">M+</button>
+            <button class="btn-memory" onclick="memorySub()">M−</button>
+            <button class="btn-func" onclick="appendFunc('nCr')">nCr<div class="sub-text">nPr</div></button>
+            <button class="btn-func" onclick="appendFunc('nPr')">nPr<div class="sub-text">Per</div></button>
+        </div>
+
+        <!-- ROW 2: Trigonometry (6 items) -->
+        <div class="row row-6">
+            <button class="btn-func" onclick="appendFunc('sin')">sin<div class="sub-text">sin⁻¹</div></button>
+            <button class="btn-func" onclick="appendFunc('cos')">cos<div class="sub-text">cos⁻¹</div></button>
+            <button class="btn-func" onclick="appendFunc('tan')">tan<div class="sub-text">tan⁻¹</div></button>
+            <button class="btn-func" onclick="appendFunc('sinh')">sinh<div class="sub-text">sinh⁻¹</div></button>
+            <button class="btn-func" onclick="appendFunc('cosh')">cosh<div class="sub-text">cosh⁻¹</div></button>
+            <button class="btn-func" onclick="appendFunc('tanh')">tanh<div class="sub-text">tanh⁻¹</div></button>
+        </div>
+
+        <!-- ROW 3: Math Functions (7 items) -->
+        <div class="row row-7">
+            <button class="btn-func" onclick="appendFunc('log')">log<div class="sub-text">10^x</div></button>
+            <button class="btn-func" onclick="appendFunc('ln')">ln<div class="sub-text">e^x</div></button>
+            <button class="btn-func" onclick="appendFunc('√')">√<div class="sub-text">³√</div></button>
+            <button class="btn-func" onclick="appendFunc('x²')">x²<div class="sub-text">x⁻¹</div></button>
+            <button class="btn-func" onclick="appendFunc('^')">x^y<div class="sub-text">^√</div></button>
+            <button class="btn-func" onclick="appendFunc('!')">x!<div class="sub-text">π</div></button>
+            <button class="btn-func" onclick="appendFunc('|')">|x|<div class="sub-text">abs</div></button>
+        </div>
+
+        <!-- ROW 4: Control & Constants (6 items) -->
+        <div class="row row-6">
+            <button class="btn-clear" onclick="clearDisplay()">AC</button>
+            <button class="btn-clear" onclick="backspace()">DEL</button>
+            <button class="btn-func" onclick="appendFunc('(')">(<div class="sub-text"></div></button>
+            <button class="btn-func" onclick="appendFunc(')')">)<div class="sub-text"></div></button>
+            <button class="btn-func" onclick="appendFunc('ans')">ANS<div class="sub-text">Ans</div></button>
+            <button class="btn-func" onclick="appendFunc('π')">π<div class="sub-text">Pi</div></button>
+        </div>
+
+        <!-- ROW 5: 7, 8, 9, ÷, E, Σ (6 items) -->
+        <div class="row row-6">
+            <button class="btn-num" onclick="appendNum('7')">7</button>
+            <button class="btn-num" onclick="appendNum('8')">8</button>
+            <button class="btn-num" onclick="appendNum('9')">9</button>
+            <button class="btn-op" onclick="appendOp('÷')">÷</button>
+            <button class="btn-func" onclick="appendFunc('E')">E<div class="sub-text">EXP</div></button>
+            <button class="btn-func" onclick="appendFunc('Σ')">Σ<div class="sub-text">Sum</div></button>
+        </div>
+
+        <!-- ROW 6: 4, 5, 6, ×, x̄ (Mean), σ (StdDev) (6 items) -->
+        <div class="row row-6">
+            <button class="btn-num" onclick="appendNum('4')">4</button>
+            <button class="btn-num" onclick="appendNum('5')">5</button>
+            <button class="btn-num" onclick="appendNum('6')">6</button>
+            <button class="btn-op" onclick="appendOp('×')">×</button>
+            <button class="btn-func" onclick="appendFunc('x̄')">x̄<div class="sub-text">Mean</div></button>
+            <button class="btn-func" onclick="appendFunc('σ')">σ<div class="sub-text">Dev</div></button>
+        </div>
+
+        <!-- ROW 7: 1, 2, 3, −, Ran#, DRG (6 items) -->
+        <div class="row row-6">
+            <button class="btn-num" onclick="appendNum('1')">1</button>
+            <button class="btn-num" onclick="appendNum('2')">2</button>
+            <button class="btn-num" onclick="appendNum('3')">3</button>
+            <button class="btn-op" onclick="appendOp('−')">−</button>
+            <button class="btn-func" onclick="appendFunc('Ran')">Ran#<div class="sub-text">0-1</div></button>
+            <button class="btn-func" onclick="appendFunc('DRG')">DRG<div class="sub-text">DMS</div></button>
+        </div>
+
+        <!-- ROW 8: 0 (wide), ., +, = (wide) -->
+        <div class="row row-6">
+            <button class="btn-num wide-2" onclick="appendNum('0')">0</button>
+            <button class="btn-num" onclick="appendNum('.')">.</button>
+            <button class="btn-op" onclick="appendOp('+')">+</button>
+            <button class="btn-equals wide-2" onclick="calculate()">=</button>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let display = '0';
+        let memory = 0;
+        let mode = 'DEG';
+        let shiftActive = false;
+        let alphaActive = false;
+        let lastAnswer = 0;
+
+        // Initialize
+        window.addEventListener('load', () => {
+            checkConnection();
+            updateDisplay();
+        });
+
+        // Check API connection
+        async function checkConnection() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                if (response.ok) {
+                    document.getElementById('api-indicator').classList.add('online');
+                    document.getElementById('api-indicator').classList.remove('offline');
+                    document.getElementById('api-text').textContent = '✓';
+                }
+            } catch (error) {
+                setOffline();
+            }
+        }
+
+        function setOffline() {
+            document.getElementById('api-indicator').classList.add('offline');
+            document.getElementById('api-indicator').classList.remove('online');
+            document.getElementById('api-text').textContent = '✗';
+        }
+
+        // Toggle Shift
+        function toggleShift() {
+            shiftActive = !shiftActive;
+            document.getElementById('shift-btn').classList.toggle('active', shiftActive);
+            document.getElementById('sub-display').textContent = shiftActive ? '>>> SHIFT <<<' : '';
+        }
+
+        // Toggle Alpha
+        function toggleAlpha() {
+            alphaActive = !alphaActive;
+            document.getElementById('alpha-btn').classList.toggle('active', alphaActive);
+            document.getElementById('sub-display').textContent = alphaActive ? '>>> ALPHA <<<' : '';
+        }
+
+        // Set mode
+        function setMode(newMode) {
+            mode = newMode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            if (newMode === 'DEG') document.getElementById('mode-deg').classList.add('active');
+            else if (newMode === 'RAD') document.getElementById('mode-rad').classList.add('active');
+            else if (newMode === 'GRAD') document.getElementById('mode-grad').classList.add('active');
+        }
+
+        // Update display
+        function updateDisplay() {
+            document.getElementById('display').textContent = display || '0';
+        }
+
+        // Append number
+        function appendNum(num) {
+            if (display === '0' && num !== '.') {
+                display = num;
+            } else if (num === '.' && !display.includes('.')) {
+                display += num;
+            } else if (num !== '.') {
+                display += num;
+            }
+            resetModes();
+            updateDisplay();
+        }
+
+        // Append operator
+        function appendOp(op) {
+            if (display && display[display.length - 1] !== ' ') {
+                display += ' ' + op + ' ';
+            }
+            resetModes();
+            updateDisplay();
+        }
+
+        // Append function
+        function appendFunc(func) {
+            let actualFunc = func;
+
+            // Handle shift functions
+            if (shiftActive) {
+                const shiftMap = {
+                    'sin': 'asin(',
+                    'cos': 'acos(',
+                    'tan': 'atan(',
+                    'sinh': 'asinh(',
+                    'cosh': 'acosh(',
+                    'tanh': 'atanh(',
+                    'log': '10^(',
+                    'ln': 'e^(',
+                    'x²': '1/',
+                    '√': '∛(',
+                    '^': '√[',
+                    'nCr': 'nPr(',
+                    '!': 'π',
+                    'Σ': '∏(',
+                    'x̄': 'σ(',
+                    'Ran': 'Ran#()',
+                    'DRG': 'DMS(',
+                    'ans': 'OFF',
+                    'e': 'EXP('
+                };
+                actualFunc = shiftMap[func] || func;
+            }
+
+            if (display === '0') {
+                display = actualFunc;
+            } else {
+                display += actualFunc;
+            }
+            resetModes();
+            updateDisplay();
+        }
+
+        // Backspace
+        function backspace() {
+            display = display.slice(0, -1) || '0';
+            updateDisplay();
+        }
+
+        // Clear display
+        function clearDisplay() {
+            display = '0';
+            updateDisplay();
+        }
+
+        // Reset modes
+        function resetModes() {
+            shiftActive = false;
+            alphaActive = false;
+            document.getElementById('shift-btn').classList.remove('active');
+            document.getElementById('alpha-btn').classList.remove('active');
+            document.getElementById('sub-display').textContent = '';
+        }
+
+        // Memory functions
+        function memoryClear() {
+            memory = 0;
+            updateMemoryIndicator();
+        }
+
+        function memoryRecall() {
+            display = memory.toString();
+            updateDisplay();
+        }
+
+        function memoryAdd() {
+            try {
+                let val = evaluateExpression(display);
+                memory += val;
+                updateMemoryIndicator();
+            } catch (e) {
+                showError('Invalid');
+            }
+        }
+
+        function memorySub() {
+            try {
+                let val = evaluateExpression(display);
+                memory -= val;
+                updateMemoryIndicator();
+            } catch (e) {
+                showError('Invalid');
+            }
+        }
+
+        function updateMemoryIndicator() {
+            document.getElementById('memory-indicator').textContent = memory !== 0 ? `M:${memory.toFixed(2)}` : '';
+        }
+
+        // Calculate
+        function calculate() {
+            try {
+                let result = evaluateExpression(display);
+                lastAnswer = result;
+                display = result.toString();
+                updateDisplay();
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        // Evaluate expression
+        function evaluateExpression(expr) {
+            try {
+                let evaluable = expr
+                    .replace(/π/g, Math.PI)
+                    .replace(/÷/g, '/')
+                    .replace(/×/g, '*')
+                    .replace(/−/g, '-')
+                    .replace(/ans/g, lastAnswer);
+
+                // Handle all functions
+                const degFactor = mode === 'RAD' ? 1 : Math.PI / 180;
+                const radFactor = mode === 'RAD' ? 1 : 180 / Math.PI;
+
+                evaluable = evaluable
+                    .replace(/sin\(/g, `(Math.sin(${degFactor}*`)
+                    .replace(/cos\(/g, `(Math.cos(${degFactor}*`)
+                    .replace(/tan\(/g, `(Math.tan(${degFactor}*`)
+                    .replace(/asin\(/g, `(Math.asin(*) * ${radFactor})`)
+                    .replace(/acos\(/g, `(Math.acos(*) * ${radFactor})`)
+                    .replace(/atan\(/g, `(Math.atan(*) * ${radFactor})`)
+                    .replace(/sinh\(/g, 'Math.sinh(')
+                    .replace(/cosh\(/g, 'Math.cosh(')
+                    .replace(/tanh\(/g, 'Math.tanh(')
+                    .replace(/asinh\(/g, 'Math.asinh(')
+                    .replace(/acosh\(/g, 'Math.acosh(')
+                    .replace(/atanh\(/g, 'Math.atanh(')
+                    .replace(/log\(/g, 'Math.log10(')
+                    .replace(/ln\(/g, 'Math.log(')
+                    .replace(/√\(/g, 'Math.sqrt(')
+                    .replace(/∛\(/g, 'Math.cbrt(')
+                    .replace(/x²/g, '**2')
+                    .replace(/x³/g, '**3')
+                    .replace(/1\//g, '(1/')
+                    .replace(/\|\(/g, 'Math.abs(')
+                    .replace(/10\^\(/g, '(10**')
+                    .replace(/e\^\(/g, '(Math.E**')
+                    .replace(/E/g, 'e')
+                    .replace(/e(?!\w)/g, Math.E)
+                    .replace(/nCr\(/g, 'nCr(')
+                    .replace(/nPr\(/g, 'nPr(');
+
+                let result = Function('"use strict"; return (' + evaluable + ')')();
+
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error('Invalid');
+                }
+
+                // Format result
+                if (Math.abs(result) < 0.0001 && result !== 0) {
+                    result = result.toExponential(6);
+                } else {
+                    result = Math.round(result * 1000000) / 1000000;
+                }
+
+                return result;
+            } catch (error) {
+                throw new Error('Math Error');
+            }
+        }
+
+        // nCr calculation
+        function nCr(n, r) {
+            if (r > n) return 0;
+            if (r === 0 || r === n) return 1;
+            let num = 1, den = 1;
+            for (let i = 0; i < r; i++) {
+                num *= (n - i);
+                den *= (i + 1);
+            }
+            return num / den;
+        }
+
+        // nPr calculation
+        function nPr(n, r) {
+            if (r > n) return 0;
+            let result = 1;
+            for (let i = 0; i < r; i++) {
+                result *= (n - i);
+            }
+            return result;
+        }
+
+        // Show error
+        function showError(message) {
+            display = 'E:' + message;
+            updateDisplay();
+            setTimeout(() => {
+                display = '0';
+                updateDisplay();
+            }, 2000);
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') appendNum(e.key);
+            if (e.key === '+') appendOp('+');
+            if (e.key === '-') appendOp('−');
+            if (e.key === '*') appendOp('×');
+            if (e.key === '/') appendOp('÷');
+            if (e.key === '.') appendNum('.');
+            if (e.key === 'Enter') calculate();
+            if (e.key === 'c' || e.key === 'C') clearDisplay();
+            if (e.key === 'Backspace') backspace();
+            if (e.key === 'Shift') {
+                e.preventDefault();
+                toggleShift();
+            }
+        });
+
+        // Reconnect periodically
+        setInterval(checkConnection, 30000);
+    </script>
+</body>
+</html>
